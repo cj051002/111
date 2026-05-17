@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SonicCanvas — 沉浸式音乐艺术体验</title>
+
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <!-- 自定义样式 -->
+    <link rel="stylesheet" href="css/style.css">
+<base target="_blank">
+</head>
+<body>
+    <!-- 加载画面 -->
+    <div class="loader" id="loader">
+        <div class="loader-ring"></div>
+        <div class="loader-text">SonicCanvas</div>
+        <div class="loader-progress">
+            <div class="loader-bar" id="loaderBar"></div>
+        </div>
+    </div>
+
+    <!-- 音频可视化背景 -->
+    <canvas id="audioCanvas" class="audio-canvas"></canvas>
+
+    <!-- 导航栏 -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">
+            <div class="nav-icon" id="navIcon"></div>
+            <span class="nav-title">SonicCanvas</span>
+        </div>
+        <div class="nav-links">
+            <a href="#hero" class="nav-link active" data-section="hero">首页</a>
+            <a href="#player" class="nav-link" data-section="player">播放演示</a>
+            <a href="#songs" class="nav-link" data-section="songs">歌曲介绍</a>
+            <a href="#immersive" class="nav-link" data-section="immersive">沉浸艺术</a>
+        </div>
+        <div class="nav-toggle" id="navToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- 第一屏：Hero 沉浸式入口 -->
+    <section class="hero" id="hero">
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="hero-content">
+            <div class="hero-record" id="heroRecord">
+                <div class="record-disc">
+                    <div class="record-label">
+                        <div class="record-label-inner">
+                            <span class="record-label-text">SC</span>
+                        </div>
+                    </div>
+                    <div class="record-grooves"></div>
+                </div>
+            </div>
+            <h1 class="hero-title" id="heroTitle">
+                <span class="title-line">听见</span>
+                <span class="title-line">色彩</span>
+            </h1>
+            <p class="hero-subtitle" id="heroSubtitle">将声波转化为视觉艺术的沉浸式体验</p>
+            <div class="hero-cta">
+                <button class="btn-primary" id="enterBtn">
+                    <span class="btn-text">进入体验</span>
+                    <div class="btn-icon" id="enterIcon"></div>
+                </button>
+            </div>
+        </div>
+        <div class="scroll-hint" id="scrollHint">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <span>向下滚动</span>
+        </div>
+    </section>
+
+    <!-- 第二屏：播放演示 -->
+    <section class="player-section" id="player">
+        <div class="section-header">
+            <span class="section-tag">PLAY DEMO</span>
+            <h2 class="section-title" id="playerTitle">播放演示</h2>
+            <p class="section-desc">点击播放，感受节拍与视觉的完美同步</p>
+        </div>
+
+        <div class="player-container">
+            <!-- 唱片机 -->
+            <div class="turntable" id="turntable">
+                <div class="turntable-base">
+                    <div class="turntable-platter" id="platter">
+                        <div class="vinyl-record" id="vinylRecord">
+                            <div class="vinyl-grooves">
+                                <div class="groove"></div>
+                                <div class="groove"></div>
+                                <div class="groove"></div>
+                                <div class="groove"></div>
+                                <div class="groove"></div>
+                            </div>
+                            <div class="vinyl-label">
+                                <div class="vinyl-label-art">
+                                    <span>♪</span>
+                                </div>
+                                <div class="vinyl-label-text">
+                                    <span class="label-title">Neon Dreams</span>
+                                    <span class="label-artist">Cyber Collective</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tonearm" id="tonearm">
+                        <div class="tonearm-pivot"></div>
+                        <div class="tonearm-bar"></div>
+                        <div class="tonearm-head"></div>
+                    </div>
+                    <div class="turntable-controls">
+                        <div class="control-btn" id="playBtn">
+                            <div class="lottie-icon" id="playLottie"></div>
+                        </div>
+                        <div class="control-btn" id="pauseBtn">
+                            <div class="lottie-icon" id="pauseLottie"></div>
+                        </div>
+                        <div class="control-btn" id="stopBtn">
+                            <div class="lottie-icon" id="stopLottie"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 播放列表 -->
+            <div class="playlist" id="playlist">
+                <div class="playlist-header">
+                    <h3>播放列表</h3>
+                    <span class="playlist-count">5 首曲目</span>
+                </div>
+                <div class="playlist-items" id="playlistItems">
+                    <div class="playlist-item active" data-index="0" data-bpm="128">
+                        <div class="item-number">01</div>
+                        <div class="item-info">
+                            <span class="item-title">Neon Dreams</span>
+                            <span class="item-artist">Cyber Collective</span>
+                        </div>
+                        <div class="item-duration">3:42</div>
+                        <div class="item-wave" id="wave0"></div>
+                    </div>
+                    <div class="playlist-item" data-index="1" data-bpm="140">
+                        <div class="item-number">02</div>
+                        <div class="item-info">
+                            <span class="item-title">Digital Rain</span>
+                            <span class="item-artist">Glitch Protocol</span>
+                        </div>
+                        <div class="item-duration">4:15</div>
+                        <div class="item-wave" id="wave1"></div>
+                    </div>
+                    <div class="playlist-item" data-index="2" data-bpm="110">
+                        <div class="item-number">03</div>
+                        <div class="item-info">
+                            <span class="item-title">Aurora Borealis</span>
+                            <span class="item-artist">Nordic Lights</span>
+                        </div>
+                        <div class="item-duration">5:28</div>
+                        <div class="item-wave" id="wave2"></div>
+                    </div>
+                    <div class="playlist-item" data-index="3" data-bpm="175">
+                        <div class="item-number">04</div>
+                        <div class="item-info">
+                            <span class="item-title">Quantum Leap</span>
+                            <span class="item-artist">Particle Wave</span>
+                        </div>
+                        <div class="item-duration">3:56</div>
+                        <div class="item-wave" id="wave3"></div>
+                    </div>
+                    <div class="playlist-item" data-index="4" data-bpm="95">
+                        <div class="item-number">05</div>
+                        <div class="item-info">
+                            <span class="item-title">Midnight Jazz</span>
+                            <span class="item-artist">Blue Note Trio</span>
+                        </div>
+                        <div class="item-duration">6:12</div>
+                        <div class="item-wave" id="wave4"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 节拍可视化条 -->
+        <div class="beat-visualizer" id="beatVisualizer">
+            <div class="beat-bar" data-bar="0"></div>
+            <div class="beat-bar" data-bar="1"></div>
+            <div class="beat-bar" data-bar="2"></div>
+            <div class="beat-bar" data-bar="3"></div>
+            <div class="beat-bar" data-bar="4"></div>
+            <div class="beat-bar" data-bar="5"></div>
+            <div class="beat-bar" data-bar="6"></div>
+            <div class="beat-bar" data-bar="7"></div>
+            <div class="beat-bar" data-bar="8"></div>
+            <div class="beat-bar" data-bar="9"></div>
+            <div class="beat-bar" data-bar="10"></div>
+            <div class="beat-bar" data-bar="11"></div>
+            <div class="beat-bar" data-bar="12"></div>
+            <div class="beat-bar" data-bar="13"></div>
+            <div class="beat-bar" data-bar="14"></div>
+            <div class="beat-bar" data-bar="15"></div>
+        </div>
+
+        <!-- 进度条 -->
+        <div class="progress-container">
+            <span class="progress-time" id="currentTime">0:00</span>
+            <div class="progress-bar-track">
+                <div class="progress-bar-fill" id="progressFill"></div>
+                <div class="progress-bar-handle" id="progressHandle"></div>
+            </div>
+            <span class="progress-time" id="totalTime">3:42</span>
+        </div>
+    </section>
+
+    <!-- 第三屏：歌曲介绍 -->
+    <section class="songs-section" id="songs">
+        <div class="section-header">
+            <span class="section-tag">DISCOGRAPHY</span>
+            <h2 class="section-title" id="songsTitle">歌曲介绍</h2>
+            <p class="section-desc">每一首歌都是一个独立的世界</p>
+        </div>
+
+        <div class="songs-grid" id="songsGrid">
+            <!-- 歌曲卡片 1 -->
+            <div class="song-card" data-song="0">
+                <div class="song-visual">
+                    <div class="song-canvas-container">
+                        <canvas class="song-canvas" id="songCanvas0"></canvas>
+                    </div>
+                    <div class="song-overlay">
+                        <div class="song-play-btn">
+                            <div class="lottie-icon-small" id="songPlay0"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="song-info">
+                    <h3 class="song-name">Neon Dreams</h3>
+                    <p class="song-artist">Cyber Collective</p>
+                    <div class="song-meta">
+                        <span class="song-bpm">128 BPM</span>
+                        <span class="song-genre">Synthwave</span>
+                    </div>
+                    <div class="song-stats">
+                        <div class="stat">
+                            <span class="stat-value" data-target="2.4">0</span>
+                            <span class="stat-unit">M 播放</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" data-target="847">0</span>
+                            <span class="stat-unit">评论</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" data-target="98">0</span>
+                            <span class="stat-unit">% 好评</span>
+                        </div>
+                    </div>
+                    <p class="song-desc">霓虹灯光下的赛博朋克梦境，合成器音色编织的未来都市图景。</p>
+                </div>
+            </div>
+
+            <!-- 歌曲卡片 2 -->
+            <div class="song-card" data-song="1">
+                <div class="song-visual">
+                    <div class="song-canvas-container">
+                        <canvas class="song-canvas" id="songCanvas1"></canvas>
+                    </div>
+                    <div class="song-overlay">
+                        <div class="song-play-btn">
+                            <div class="lottie-icon-small" id="songPlay1"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="song-info">
+                    <h3 class="song-name">Digital Rain</h3>
+                    <p class="song-artist">Glitch Protocol</p>
+                    <div class="song-meta">
+                        <span class="song-bpm">140 BPM</span>
+                        <span class="song-genre">Glitch Hop</span>
+                    </div>
+                    <div class="song-stats">
+                        <div class="stat">
+                            <span class="stat-value" data-target="1.8">0</span>
+                            <span class="stat-unit">M 播放</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" data-target="623">0</span>
+                            <span class="stat-unit">评论</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" data-target="96">0</span>
+                            <span class="stat-unit">% 好评</span>
+                        </div>
+                    </div>
+                    <p class="song-desc">数字雨中的故障美学，比特流与节拍的碰撞实验。</p>
+                </div>
+            </div>
+
+            <!-- 歌曲卡片 3 -->
+            <div class="song-card" data-song="2">
+                <div class="song-visual">
+                    <div class="song-canvas-container">
+                        <canvas class="song-canvas" id="songCanvas2"></canvas>
+                    </div>
+                    <div class="song-overlay">
+                        <div class="song-play-btn">
+                            <div class="lottie-icon-small" id="songPlay2"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="song-info">
+                    <h3 class="song-name">Aurora Borealis</h3>
+                    <p class="song-artist">Nordic Lights</p>
+                    <div class="song-meta">
+                        <span class="song-bpm">110 BPM</span>
+                        <span class="song-genre">Ambient</span>
+                    </div>
+                    <div class="song-stats">
+                        <div class="stat">
+                            <span class="stat-value" data-target="3.1">0</span>
+                            <span class="stat-unit">M 播放</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" data-target="1024">0</span>
+                            <span class="stat-unit">评论</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" data-target="99">0</span>
+                            <span class="stat-unit">% 好评</span>
+                        </div>
+                    </div>
+                    <p class="song-desc">北极光的空灵回响，环境音乐与自然的深层对话。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 歌词展示区 -->
+        <div class="lyrics-section" id="lyricsSection">
+            <div class="lyrics-container">
+                <div class="lyrics-header">
+                    <h3>歌词展示</h3>
+                    <div class="lyrics-controls">
+                        <button class="lyrics-btn active" data-lyric="neon">Neon Dreams</button>
+                        <button class="lyrics-btn" data-lyric="digital">Digital Rain</button>
+                        <button class="lyrics-btn" data-lyric="aurora">Aurora</button>
+                    </div>
+                </div>
+                <div class="lyrics-display" id="lyricsDisplay">
+                    <div class="lyrics-content active" id="lyrics-neon">
+                        <div class="lyric-line">在霓虹的尽头</div>
+                        <div class="lyric-line">我看见了未来的颜色</div>
+                        <div class="lyric-line">合成器的脉冲</div>
+                        <div class="lyric-line">穿过数字的迷雾</div>
+                        <div class="lyric-line">每一个音符</div>
+                        <div class="lyric-line">都是一颗坠落的星</div>
+                        <div class="lyric-line">在无尽的夜空中</div>
+                        <div class="lyric-line">绘制出我们的梦境</div>
+                    </div>
+                    <div class="lyrics-content" id="lyrics-digital">
+                        <div class="lyric-line">0和1的舞蹈</div>
+                        <div class="lyric-line">在屏幕上绽放</div>
+                        <div class="lyric-line">故障不是错误</div>
+                        <div class="lyric-line">是另一种美</div>
+                        <div class="lyric-line">数据流如雨水</div>
+                        <div class="lyric-line">冲刷着旧的秩序</div>
+                        <div class="lyric-line">在混乱中</div>
+                        <div class="lyric-line">我们找到了和谐</div>
+                    </div>
+                    <div class="lyrics-content" id="lyrics-aurora">
+                        <div class="lyric-line">当极光掠过天际</div>
+                        <div class="lyric-line">寂静有了声音</div>
+                        <div class="lyric-line">冰原上的回响</div>
+                        <div class="lyric-line">是大地的呼吸</div>
+                        <div class="lyric-line">不需要语言</div>
+                        <div class="lyric-line">光即是旋律</div>
+                        <div class="lyric-line">在这极北之地</div>
+                        <div class="lyric-line">我们与自然共鸣</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第四屏：沉浸式艺术 -->
+    <section class="immersive-section" id="immersive">
+        <div class="section-header">
+            <span class="section-tag">IMMERSIVE ART</span>
+            <h2 class="section-title" id="immersiveTitle">沉浸艺术</h2>
+            <p class="section-desc">音乐与视觉的终极融合</p>
+        </div>
+
+        <!-- 音频频谱艺术 -->
+        <div class="spectrum-art" id="spectrumArt">
+            <canvas id="spectrumCanvas"></canvas>
+            <div class="spectrum-overlay">
+                <h3 class="spectrum-title">频谱可视化</h3>
+                <p class="spectrum-desc">实时音频数据驱动的动态艺术</p>
+                <div class="spectrum-controls">
+                    <button class="spectrum-btn active" data-mode="bars">柱状图</button>
+                    <button class="spectrum-btn" data-mode="circle">环形</button>
+                    <button class="spectrum-btn" data-mode="wave">波形</button>
+                    <button class="spectrum-btn" data-mode="particles">粒子</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 节拍图案矩阵 -->
+        <div class="pattern-matrix" id="patternMatrix">
+            <h3 class="matrix-title">节拍图案矩阵</h3>
+            <p class="matrix-desc">点击方块，触发节拍响应动画</p>
+            <div class="matrix-grid" id="matrixGrid">
+                <!-- 由JS生成 8x8 网格 -->
+            </div>
+        </div>
+
+        <!-- 沉浸式画廊 -->
+        <div class="gallery-3d" id="gallery3d">
+            <h3 class="gallery-title">沉浸式画廊</h3>
+            <div class="gallery-track" id="galleryTrack">
+                <div class="gallery-item" data-index="0">
+                    <div class="gallery-card">
+                        <div class="gallery-visual" id="galleryVisual0"></div>
+                        <div class="gallery-info">
+                            <h4>声波雕塑</h4>
+                            <p>将音频频率转化为三维几何形态</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-index="1">
+                    <div class="gallery-card">
+                        <div class="gallery-visual" id="galleryVisual1"></div>
+                        <div class="gallery-info">
+                            <h4>节奏花园</h4>
+                            <p>每一个节拍都是一朵绽放的花</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-index="2">
+                    <div class="gallery-card">
+                        <div class="gallery-visual" id="galleryVisual2"></div>
+                        <div class="gallery-info">
+                            <h4>和弦星云</h4>
+                            <p>和声关系映射为星际物质分布</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-index="3">
+                    <div class="gallery-card">
+                        <div class="gallery-visual" id="galleryVisual3"></div>
+                        <div class="gallery-info">
+                            <h4>旋律河流</h4>
+                            <p>旋律走向如河流般蜿蜒流淌</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 数字缓动展示 -->
+        <div class="number-showcase" id="numberShowcase">
+            <h3 class="showcase-title">数字缓动艺术</h3>
+            <div class="number-grid">
+                <div class="number-card">
+                    <div class="number-value" id="number1">0</div>
+                    <div class="number-label">总播放次数（百万）</div>
+                    <div class="number-bar">
+                        <div class="number-bar-fill" id="bar1"></div>
+                    </div>
+                </div>
+                <div class="number-card">
+                    <div class="number-value" id="number2">0</div>
+                    <div class="number-label">艺术家数量</div>
+                    <div class="number-bar">
+                        <div class="number-bar-fill" id="bar2"></div>
+                    </div>
+                </div>
+                <div class="number-card">
+                    <div class="number-value" id="number3">0</div>
+                    <div class="number-label">曲目总数</div>
+                    <div class="number-bar">
+                        <div class="number-bar-fill" id="bar3"></div>
+                    </div>
+                </div>
+                <div class="number-card">
+                    <div class="number-value" id="number4">0</div>
+                    <div class="number-label">用户评分</div>
+                    <div class="number-bar">
+                        <div class="number-bar-fill" id="bar4"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer" id="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-icon" id="footerIcon"></div>
+                <span>SonicCanvas</span>
+            </div>
+            <div class="footer-links">
+                <a href="#">关于我们</a>
+                <a href="#">使用条款</a>
+                <a href="#">隐私政策</a>
+                <a href="#">联系方式</a>
+            </div>
+            <div class="footer-social">
+                <div class="social-icon" id="social1"></div>
+                <div class="social-icon" id="social2"></div>
+                <div class="social-icon" id="social3"></div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> 2026 SonicCanvas. 使用 GSAP + Anime.js + Lottie 构建</p>
+        </div>
+    </footer>
+
+    <!-- 引入动画库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+
+    <!-- 主脚本 -->
+    <script src="js/main.js"></script>
+</body>
+</html>
